@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Moments — Scrapbook</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pastel-rose': '#F6D9DF',
+        'pastel-mint': '#DDE8D5',
+        'pastel-sky': '#DCE7F3',
+        'pastel-butter': '#F2DFE0',
+        'light-primary': '#734E83',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8D669D',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#655F3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F2DFE0',
+        'light-on-secondary-container': '#3B282C',
+        'light-tertiary': '#58611C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#717A32',
+        'light-on-tertiary-container': '#FDFFDD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F5F0',
+        'light-on-background': '#201C03',
+        'light-surface': '#F8F5F0',
+        'light-surface-dim': '#EAE4DC',
+        'light-surface-bright': '#F8F5F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4E4E6',
+        'light-surface-container': '#EED9DC',
+        'light-surface-container-high': '#E8CFD3',
+        'light-surface-container-highest': '#E1C5CA',
+        'light-on-surface': '#201C03',
+        'light-surface-variant': '#F2DFE0',
+        'light-on-surface-variant': '#4A3A3E',
+        'light-outline': '#7D747E',
+        'light-outline-variant': '#DFC8CC',
+        'light-inverse-surface': '#353114',
+        'light-inverse-on-surface': '#F8F5F0',
+        'light-inverse-primary': '#E4B7F4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E4B7F4',
+        'dark-on-primary': '#442254',
+        'dark-primary-container': '#AB82BB',
+        'dark-on-primary-container': '#29063A',
+        'dark-secondary': '#CFC79F',
+        'dark-on-secondary': '#353114',
+        'dark-secondary-container': '#4F4A2B',
+        'dark-on-secondary-container': '#C1B992',
+        'dark-tertiary': '#C3CD7B',
+        'dark-on-tertiary': '#2E3400',
+        'dark-tertiary-container': '#8D964B',
+        'dark-on-tertiary-container': '#161A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171400',
+        'dark-on-background': '#ECE3BA',
+        'dark-surface': '#171400',
+        'dark-surface-dim': '#171400',
+        'dark-surface-bright': '#3E3A1C',
+        'dark-surface-container-lowest': '#110E00',
+        'dark-surface-container-low': '#201C03',
+        'dark-surface-container': '#242006',
+        'dark-surface-container-high': '#2E2A0E',
+        'dark-surface-container-highest': '#3A3518',
+        'dark-on-surface': '#ECE3BA',
+        'dark-surface-variant': '#4C444D',
+        'dark-on-surface-variant': '#CEC3CE',
+        'dark-outline': '#988E98',
+        'dark-outline-variant': '#4C444D',
+        'dark-inverse-surface': '#ECE3BA',
+        'dark-inverse-on-surface': '#353114',
+        'dark-inverse-primary': '#755085',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wellfleet"', 'sans-serif'],
+        'headline': ['"Wellfleet"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-lift': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;family=Wellfleet&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared App Header -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../cover-page/CoverPage.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+          <span class="w-8 h-8 rounded-full bg-pastel-rose border border-light-outline-variant inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">auto_stories</span>
+          </span>
+          <span class="font-headline text-title-lg" data-design-text-token="title-lg">Little Moments</span>
+        </a>
+        <nav aria-label="Primary" class="flex items-center gap-gutter-sm">
+          <a href="../cover-page/CoverPage.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Cover</a>
+          <a href="../scrapbook-page/ScrapbookPage.html" aria-current="page" class="px-4 py-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-lg" data-design-text-token="label-lg">Scrapbook</a>
+          <a href="../inspiration-page/InspirationPage.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Inspiration</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Scrapbook Gallery -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-page-margin py-section flex flex-col gap-gutter-xl">
+      <!-- Page Title & Create Button -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Scrapbook</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Your saved keepsake pages and personal photo collages.</p>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../blank-editor/BlankEditor.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Create</span>
+        </a>
+      </div>
+
+      <!-- Neat Image Grid of Saved Scrapbook Projects -->
+      <section aria-label="Saved scrapbook projects" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Project 1 -->
+        <a href="../scrapbook-editor/ScrapbookEditor.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant shadow-sm hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform duration-card-lift ease-card-lift">
+          <div class="w-full aspect-[4/3] rounded-sm bg-pastel-butter overflow-hidden mb-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-BZnDs89SWNA3yyXKY-QpZLu2dl5b3ozsj-yoShuY1XmcvTzg7w01N2Yk-lw8aQUFXdJc7g2w-z7oo9HQ9dKD7a55y-y_KWAruwvSRrvDcQkByiJfOVdTTcpFo_6SS80YpN36FC1aixqCmVm_tQMqD3NbRvinehbj4LNyREqgh2zqPCKysQPyLSUltYTRYWKJ0x5tScQ8xU3KZfnKh4HJE72FS1G0RUZwqLq7i5zIihMgFHlEoYZY8M7xKb0W9K53GSM" alt="Sunday Morning Coffee scrapbook preview" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Sunday Morning Coffee</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Updated yesterday</p>
+          </header>
+        </a>
+
+        <!-- Project 2 -->
+        <a href="../scrapbook-editor/ScrapbookEditor.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant shadow-sm hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform duration-card-lift ease-card-lift">
+          <div class="w-full aspect-[4/3] rounded-sm bg-pastel-rose overflow-hidden mb-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCC2hXRx9dTTD84BeQ5nLOmSAgR8LDj1QEZ5M07WF1H566alyZXrtcnSxlBbnE_mtNeEjC6Htm8dwdyul02_jwohTrl7DrKOaBS6l_tWX6kwS-nle60HiT1aICihoEWFU_VrgQjiqDKyQGdrZCZl0sB6jBkwiWkpd43xcnOOhvwCYfpyh3UGd27F-tUHFFm3ot5mg4M5DnUfbNwf1Ppp8hPB2arWZ6m8W9Pl0R0Uk-OJNef1dOV-aiW4lr4JXUMhJ8" alt="Summer in Kyoto scrapbook preview" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Summer in Kyoto</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Updated 3 days ago</p>
+          </header>
+        </a>
+
+        <!-- Project 3 -->
+        <a href="../scrapbook-editor/ScrapbookEditor.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant shadow-sm hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform duration-card-lift ease-card-lift">
+          <div class="w-full aspect-[4/3] rounded-sm bg-pastel-mint overflow-hidden mb-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoL_lgOksYWZLX0iWKACgRKw7pwb_PNInz7bSxHUNztDrbrFCRfRrpZtZNBh5l3dVYwx74yFQB0OrE4XUIDGCRafiTTnivVKqh8s4WHlsliX2Tsapm6QJ1TGnQ-wlYaLhoUfkdth61BqeEElp1HKJp7lENzc5E433v0dJKJqh6KtHKMHK6Bw6xjyHh8Q21o23ZW2xwExAkwit_NjdT8hvIB9_6D1kG2zkT7DICt9yDMwHf8O6j0k1REMriS4sMb1I" alt="Autumn Forest Walk scrapbook preview" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Autumn Forest Walk</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Updated Oct 18</p>
+          </header>
+        </a>
+
+        <!-- Project 4 -->
+        <a href="../scrapbook-editor/ScrapbookEditor.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant shadow-sm hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform duration-card-lift ease-card-lift">
+          <div class="w-full aspect-[4/3] rounded-sm bg-pastel-sky overflow-hidden mb-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8RHKZajXZfIHM9gRTkhcZz2R-hC_UwnQ-Ec2BWl1eOU2_4f4FyY948CIKgMbDT1ufKIG_lT3umtR1-4o-YsJVpwq-YkpWTI5KolFyMrrNAfz02e_Y3NPCplau_caD_Ox6M-HMfYY3vOBYiLPlejRhczN2akuzG-9BxuUDUwqZ5fHLOEcK99jM1ZTPP8FdkVo7IQHvM-k6ac5_tt0Nk7HW4GhNwQOiyVGqaAt75MLAq_AFD-bLg-G47FV7hFFezAQ" alt="Coastal Beach Picnic scrapbook preview" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Coastal Beach Picnic</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Updated Sep 29</p>
+          </header>
+        </a>
+
+        <!-- Project 5 -->
+        <a href="../scrapbook-editor/ScrapbookEditor.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant shadow-sm hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform duration-card-lift ease-card-lift">
+          <div class="w-full aspect-[4/3] rounded-sm bg-pastel-rose overflow-hidden mb-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3C99OTUCtXc38G2CkvL60PW5mmgU3E3KdEegJzpJeFXOlFnYvNiLbvybF0DbLVa47H1-LCcSWTVV70SxtM0OV0giPl2hrEBKXxZs4yKnSUeMm5TEFQI_wVephnPbbygBF43BV6SxgibCO3ahq1tXx6fnBobgWY5gmJ_AYHWl3zmII4zcce8DiE5tvc7PiZDWgf7tnxQu2LfG6kkcx6GgWoD7nvPc-QV2MDL2Ui-y13Jgar6JPkyupoZh8vftXOQgJnzE" alt="Kitchen Berry Tart scrapbook preview" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Kitchen Berry Tart</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Updated Sep 14</p>
+          </header>
+        </a>
+
+        <!-- Project 6 -->
+        <a href="../scrapbook-editor/ScrapbookEditor.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant shadow-sm hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-transform duration-card-lift ease-card-lift">
+          <div class="w-full aspect-[4/3] rounded-sm bg-pastel-butter overflow-hidden mb-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo9N88CXeM3B6Fu2POlnOE19-HkjlzGzZ7wTyLd7uP2I-QiIXql26J9Ged-vuw_6llYxXvIf8Hc2pXle-9yG29w75s7gaIsFsLNlJfFoH9U1dAZ1gd4sXZw-wyq_k7ECWGOHnKe2rorNkBqMxv4G_uHuTQz-cowefjG1YW6xoDW44EEgDc1DbVfBvz6sTljjNOQMSSSQ_6wHZBAPH5I0VYvpSIWivrkA1iy6wP6rJDOU8MGEfrB5CxY0rCsSgIJ-kV-w" alt="Morning Craft Table scrapbook preview" class="w-full h-full object-cover">
+          </div>
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-md">Morning Craft Table</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Updated Aug 22</p>
+          </header>
+        </a>
+      </section>
+    </main>
+
+    <!-- Subtle Shared Footer -->
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between text-light-on-surface-variant">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Little Moments — Personal Scrapbook &amp; Collage</span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../scrapbook-page/ScrapbookPage.html" class="font-label text-label-sm hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-sm">Scrapbook</a>
+          <a href="../inspiration-page/InspirationPage.html" class="font-label text-label-sm hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-sm">Inspiration</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
