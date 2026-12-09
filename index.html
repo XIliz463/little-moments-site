@@ -1,194 +1,203 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Little Moments — Cover</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'pastel-rose': '#F6D9DF',
-        'pastel-mint': '#DDE8D5',
-        'pastel-sky': '#DCE7F3',
-        'pastel-butter': '#F2DFE0',
-        'light-primary': '#734E83',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#8D669D',
-        'light-on-primary-container': '#FFFBFF',
-        'light-secondary': '#655F3E',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#F2DFE0',
-        'light-on-secondary-container': '#3B282C',
-        'light-tertiary': '#58611C',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#717A32',
-        'light-on-tertiary-container': '#FDFFDD',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#F8F5F0',
-        'light-on-background': '#201C03',
-        'light-surface': '#F8F5F0',
-        'light-surface-dim': '#EAE4DC',
-        'light-surface-bright': '#F8F5F0',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F4E4E6',
-        'light-surface-container': '#EED9DC',
-        'light-surface-container-high': '#E8CFD3',
-        'light-surface-container-highest': '#E1C5CA',
-        'light-on-surface': '#201C03',
-        'light-surface-variant': '#F2DFE0',
-        'light-on-surface-variant': '#4A3A3E',
-        'light-outline': '#7D747E',
-        'light-outline-variant': '#DFC8CC',
-        'light-inverse-surface': '#353114',
-        'light-inverse-on-surface': '#F8F5F0',
-        'light-inverse-primary': '#E4B7F4',
-        'light-shadow': '#000000',
-        'light-scrim': '#000000',
-        'dark-primary': '#E4B7F4',
-        'dark-on-primary': '#442254',
-        'dark-primary-container': '#AB82BB',
-        'dark-on-primary-container': '#29063A',
-        'dark-secondary': '#CFC79F',
-        'dark-on-secondary': '#353114',
-        'dark-secondary-container': '#4F4A2B',
-        'dark-on-secondary-container': '#C1B992',
-        'dark-tertiary': '#C3CD7B',
-        'dark-on-tertiary': '#2E3400',
-        'dark-tertiary-container': '#8D964B',
-        'dark-on-tertiary-container': '#161A00',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#171400',
-        'dark-on-background': '#ECE3BA',
-        'dark-surface': '#171400',
-        'dark-surface-dim': '#171400',
-        'dark-surface-bright': '#3E3A1C',
-        'dark-surface-container-lowest': '#110E00',
-        'dark-surface-container-low': '#201C03',
-        'dark-surface-container': '#242006',
-        'dark-surface-container-high': '#2E2A0E',
-        'dark-surface-container-highest': '#3A3518',
-        'dark-on-surface': '#ECE3BA',
-        'dark-surface-variant': '#4C444D',
-        'dark-on-surface-variant': '#CEC3CE',
-        'dark-outline': '#988E98',
-        'dark-outline-variant': '#4C444D',
-        'dark-inverse-surface': '#ECE3BA',
-        'dark-inverse-on-surface': '#353114',
-        'dark-inverse-primary': '#755085',
-        'dark-shadow': '#000000',
-        'dark-scrim': '#000000',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '10px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '32px',
-      },
-      fontFamily: {
-        'display': ['"Wellfleet"', 'sans-serif'],
-        'headline': ['"Wellfleet"', 'sans-serif'],
-        'title': ['"Recursive"', 'sans-serif'],
-        'body': ['"Recursive"', 'sans-serif'],
-        'label': ['"Recursive"', 'sans-serif'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '400' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
-      },
-      transitionDuration: {
-        'state-change': '120ms',
-        'card-lift': '180ms',
-        'surface-enter': '240ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'card-lift': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;family=Wellfleet&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'pastel-rose': '#F6D9DF',
+            'pastel-mint': '#DDE8D5',
+            'pastel-sky': '#DCE7F3',
+            'pastel-butter': '#F2DFE0',
+            'light-primary': '#734E83',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#8D669D',
+            'light-on-primary-container': '#FFFBFF',
+            'light-secondary': '#655F3E',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#F2DFE0',
+            'light-on-secondary-container': '#3B282C',
+            'light-tertiary': '#58611C',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#717A32',
+            'light-on-tertiary-container': '#FDFFDD',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F8F5F0',
+            'light-on-background': '#201C03',
+            'light-surface': '#F8F5F0',
+            'light-surface-dim': '#EAE4DC',
+            'light-surface-bright': '#F8F5F0',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F4E4E6',
+            'light-surface-container': '#EED9DC',
+            'light-surface-container-high': '#E8CFD3',
+            'light-surface-container-highest': '#E1C5CA',
+            'light-on-surface': '#201C03',
+            'light-surface-variant': '#F2DFE0',
+            'light-on-surface-variant': '#4A3A3E',
+            'light-outline': '#7D747E',
+            'light-outline-variant': '#DFC8CC',
+            'light-inverse-surface': '#353114',
+            'light-inverse-on-surface': '#F8F5F0',
+            'light-inverse-primary': '#E4B7F4',
+            'light-shadow': '#000000',
+            'light-scrim': '#000000',
+            'dark-primary': '#E4B7F4',
+            'dark-on-primary': '#442254',
+            'dark-primary-container': '#AB82BB',
+            'dark-on-primary-container': '#29063A',
+            'dark-secondary': '#CFC79F',
+            'dark-on-secondary': '#353114',
+            'dark-secondary-container': '#4F4A2B',
+            'dark-on-secondary-container': '#C1B992',
+            'dark-tertiary': '#C3CD7B',
+            'dark-on-tertiary': '#2E3400',
+            'dark-tertiary-container': '#8D964B',
+            'dark-on-tertiary-container': '#161A00',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#171400',
+            'dark-on-background': '#ECE3BA',
+            'dark-surface': '#171400',
+            'dark-surface-dim': '#171400',
+            'dark-surface-bright': '#3E3A1C',
+            'dark-surface-container-lowest': '#110E00',
+            'dark-surface-container-low': '#201C03',
+            'dark-surface-container': '#242006',
+            'dark-surface-container-high': '#2E2A0E',
+            'dark-surface-container-highest': '#3A3518',
+            'dark-on-surface': '#ECE3BA',
+            'dark-surface-variant': '#4C444D',
+            'dark-on-surface-variant': '#CEC3CE',
+            'dark-outline': '#988E98',
+            'dark-outline-variant': '#4C444D',
+            'dark-inverse-surface': '#ECE3BA',
+            'dark-inverse-on-surface': '#353114',
+            'dark-inverse-primary': '#755085',
+            'dark-shadow': '#000000',
+            'dark-scrim': '#000000'
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '32px'
+          },
+          fontFamily: {
+            'display': ['"Wellfleet"', 'sans-serif'],
+            'headline': ['"Wellfleet"', 'sans-serif'],
+            'title': ['"Recursive"', 'sans-serif'],
+            'body': ['"Recursive"', 'sans-serif'],
+            'label': ['"Recursive"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }]
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'card-lift': '180ms',
+            'surface-enter': '240ms'
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'card-lift': '0ms',
+            'surface-enter': '0ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)'
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Wellfleet&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <!-- Shared App Header -->
     <header class="w-full border-b border-light-outline-variant bg-light-surface-container-low">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
-        <a href="../cover-page/CoverPage.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
           <span class="w-8 h-8 rounded-full bg-pastel-rose border border-light-outline-variant inline-flex items-center justify-center">
             <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">auto_stories</span>
           </span>
           <span class="font-headline text-title-lg" data-design-text-token="title-lg">Little Moments</span>
         </a>
         <nav aria-label="Primary" class="flex items-center gap-gutter-sm">
-          <a href="../cover-page/CoverPage.html" aria-current="page" class="px-4 py-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-lg" data-design-text-token="label-lg">Cover</a>
-          <a href="../scrapbook-page/ScrapbookPage.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Scrapbook</a>
-          <a href="../inspiration-page/InspirationPage.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Inspiration</a>
+          <a href="index.html" aria-current="page" class="px-4 py-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-lg" data-design-text-token="label-lg">Cover</a>
+          <a href="scrapbook.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Scrapbook</a>
+          <a href="inspiration.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Inspiration</a>
         </nav>
       </div>
     </header>
 
-    <!-- Main Cover Hero -->
     <main class="flex-1 flex items-center">
       <div class="max-w-6xl mx-auto w-full px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        <!-- Left: Welcoming Message & Single Primary Action -->
         <section class="lg:col-span-5 flex flex-col items-start gap-gutter-lg">
           <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Little Moments</h1>
-
           <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
             Welcome to your quiet corner for gathering favorite photos, handwritten notes, and gentle keepsake stickers into personal collages.
           </p>
-
           <div class="pt-gutter-sm">
-            <!-- COMPONENT: button-primary -->
-            <a href="../blank-editor/BlankEditor.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-8 py-3.5 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <a href="blank-editor.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-8 py-3.5 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
               <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Creating</span>
             </a>
           </div>
         </section>
 
-        <!-- Right: Scrapbook-Inspired Photo Collage Preview -->
         <section aria-label="Scrapbook collage preview" class="lg:col-span-7">
           <div class="bg-light-surface-container-low rounded-xl p-gutter-xl border border-light-outline-variant shadow-sm grid grid-cols-12 gap-gutter-lg items-center">
             <article class="col-span-7 bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant shadow-sm -rotate-1">
@@ -215,17 +224,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </main>
 
-    <!-- Subtle Shared Footer -->
     <footer class="w-full border-t border-light-outline-variant bg-light-surface">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between text-light-on-surface-variant">
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Little Moments — Personal Scrapbook &amp; Collage</span>
         <div class="flex items-center gap-gutter-md">
-          <a href="../scrapbook-page/ScrapbookPage.html" class="font-label text-label-sm hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-sm">Scrapbook</a>
-          <a href="../inspiration-page/InspirationPage.html" class="font-label text-label-sm hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-sm">Inspiration</a>
+          <a href="scrapbook.html" class="font-label text-label-sm hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-sm">Scrapbook</a>
+          <a href="inspiration.html" class="font-label text-label-sm hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-sm">Inspiration</a>
         </div>
       </div>
     </footer>
   </div>
-
-
-</body></html>
+</body>
+</html>
