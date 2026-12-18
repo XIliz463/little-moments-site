@@ -163,7 +163,7 @@ h1{overflow-wrap:anywhere;max-width:42vw;cursor:text}h1:after{content:' ✎';col
 .piece button{position:absolute;right:-8px;top:-10px;background:white;color:#734e83;border:1px solid #dfc8cc;border-radius:50%;width:32px;height:32px;font:22px sans-serif}
 body>div:first-child>header>div,body>div:first-child>header>div>div{flex-wrap:wrap}
 @media(max-width:1023px){aside{flex-wrap:wrap;justify-content:center;padding:12px!important;gap:8px!important}aside p{display:none}aside button{width:auto!important;flex:1;flex-direction:column;padding:6px!important}main{padding:12px!important}#blank-canvas{min-height:55vh;padding:20px}h1{max-width:58vw;font-size:18px!important}body>div:first-child>header>div{padding:12px;gap:10px}#state{font-size:11px;max-width:30vw}}
-</style></head>
+</style><style>#empty-prompt[hidden]{display:none!important}</style></head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <!-- Neutral Contextual Editor Header (Not labeled Scrapbook or Inspiration) -->
@@ -348,11 +348,26 @@ $('saved').onclick=()=>{
  try{
  const docs=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>JSON.parse(localStorage.getItem(k))).sort((a,b)=>b.time-a.time);
  if(!docs.length)choices.textContent='No collages saved yet.';
- for(const d of docs)option(d.group+' · '+d.title,()=>{
+ for(const d of docs){option(d.group+' · '+d.title,()=>{
  if(dirty&&!confirm('Discard unsaved changes?'))return;
  doc=d;dirty=false;render();statusBox.textContent='Saved · '+doc.group;
  modal.querySelector('input[value="'+doc.group.toLowerCase()+'"]').checked=true;updateChoiceStyles();
  });
+ const row=document.createElement('div'),del=document.createElement('button');
+ row.style.cssText='width:100%;display:flex;align-items:center;gap:8px;justify-content:space-between';
+ row.append(choices.lastElementChild,del);choices.append(row);
+ del.textContent='Delete';del.style.color='#902e49';del.setAttribute('aria-label','Delete '+d.title);
+ del.onclick=()=>{
+  try{
+   if(!confirm('Delete “'+d.title+'” from '+d.group+' on this browser? This cannot be undone.'))return;
+   const stored=JSON.parse(localStorage.getItem(prefix+d.id));
+   if(stored?.time!==d.time){alert('Please reopen My collages.');return}
+   localStorage.removeItem(prefix+d.id);
+   if(doc.id===d.id){dirty=false;location.reload();return}
+   row.remove();if(!choices.children.length)choices.textContent='No collages saved yet.';
+  }catch{alert('Cannot delete this collage. Check browser storage.')}
+ };
+ }
  }catch{choices.textContent='Browser storage unavailable.'}
 };
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};

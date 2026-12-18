@@ -167,6 +167,14 @@ body>div:first-child>header>div,body>div:first-child>header>div>div{flex-wrap:wr
 [hidden],#empty-prompt[hidden]{display:none!important}
 #projects h2{overflow-wrap:anywhere}
 @media(max-width:680px){body>div>header>div,body>div>footer>div{flex-wrap:wrap;justify-content:center;gap:10px;padding:12px}nav a{padding:12px 8px!important}nav{gap:0!important}main{padding:18px!important}}
+</style><style>
+.saved-wrap{position:relative;min-width:0}
+.saved-wrap>a{padding-bottom:65px!important;overflow-wrap:anywhere}
+.delete-project{background:#fff4f4;color:#902e49;border:1px solid #e6b9c4;border-radius:30px;font:600 14px/20px Recursive,sans-serif;min-height:44px;padding:10px 17px;cursor:pointer}
+.saved-wrap>.delete-project{position:absolute;bottom:12px;right:16px;z-index:2}
+.delete-project:hover{background:#f9dbe3}
+.delete-project:focus-visible{outline:3px solid #734e83}
+[hidden]{display:none!important}
 </style></head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-screen===min-h-screen">
@@ -359,10 +367,32 @@ body>div:first-child>header>div,body>div:first-child>header>div>div{flex-wrap:wr
 <dialog id="panel"><h2 id="menuTitle"></h2><div id="choices"></div><form method="dialog"><button>Close</button></form></dialog>
 </template><script>
 const byId=id=>document.getElementById(id),gridEl=byId('projects'),cards=[...gridEl.querySelectorAll('a')],key='little.collage.v1.';
+function deleteButton(board){
+ const button=document.createElement('button');
+ button.className='delete-project';button.type='button';button.textContent='Delete';
+ button.setAttribute('aria-label','Delete '+board.title);
+ button.onclick=()=>{
+  const savedKey=key+board.id;
+  try{
+   const raw=localStorage.getItem(savedKey);
+   if(!raw){location.replace(location.pathname);return}
+   const saved=JSON.parse(raw);
+   if(saved.group!==board.group||saved.id!==board.id){alert('Please refresh this page.');return}
+   if(!confirm('Delete “'+saved.title+'” from '+saved.group+' on this browser? This cannot be undone.'))return;
+   if(localStorage.getItem(savedKey)!==raw){alert('This project changed. Please refresh first.');return}
+   localStorage.removeItem(savedKey);
+   window.onbeforeunload=null;
+   location.replace(location.pathname);
+  }catch{alert('Unable to delete this project. Check your browser storage settings.')}
+ };
+ return button;
+}
 let boards=[];
 try{boards=Object.keys(localStorage).filter(k=>k.startsWith(key)).map(k=>JSON.parse(localStorage.getItem(k))).filter(b=>b?.group==='Scrapbook').sort((a,b)=>b.time-a.time)}catch{}
 const query=new URLSearchParams(location.search),id=query.get('board');
 if(id){
+ if(id!=='new'&&!/^[0-5]$/.test(id)&&!boards.some(b=>b.id===id)){location.replace(location.pathname)}
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  const example=cards.find(c=>c.search==='?board='+id);
  const existing=boards.find(b=>b.id===id||b.source===id);
  const initial=existing||{source:example?id:null,title:example?.querySelector('h2').textContent||'Untitled Scrapbook',group:'Scrapbook',tags:example?.dataset.tags||'',items:example?[{type:'photo',value:example.querySelector('img').src}]:[]};
@@ -380,7 +410,8 @@ if(id){
   const image=card.querySelector('img'),photo=b.items.find(it=>it.type==='photo');
   if(photo&&photo.value.startsWith('data:image/')){image.src=photo.value;image.alt=b.title}
   else{const box=image.parentElement;box.style.cssText='display:grid;place-items:center;padding:18px;font-size:22px;overflow-wrap:anywhere';box.textContent=b.items[0]?.value||'♡'}
-  gridEl.prepend(card);
+  const wrap=document.createElement('div');wrap.className='saved-wrap';
+  wrap.append(card,deleteButton(b));gridEl.prepend(wrap);
  }
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 }
@@ -389,10 +420,14 @@ function runEditor(initial){
 const $=id=>document.getElementById(id), titleBox=document.querySelector('h1'), grid=$('canvas-items'), statusBox=$('state');
 const prefix='little.collage.v1.';
 let doc=initial,dirty=false;
+ const removeProject=deleteButton(doc);
+ $('open-save-modal-btn').before(removeProject);
+ removeProject.hidden=!doc.id;
+ function refreshDelete(){removeProject.hidden=false;removeProject.setAttribute('aria-label','Delete '+doc.title)}
 function save(){
  try{
   doc.id ||= Date.now().toString(36);doc.time=Date.now();
-  localStorage.setItem(prefix+doc.id,JSON.stringify(doc));
+  localStorage.setItem(prefix+doc.id,JSON.stringify(doc));refreshDelete();
   if(location.search!=='?board='+encodeURIComponent(doc.id))history.replaceState(null,'','?board='+encodeURIComponent(doc.id));dirty=false;statusBox.textContent='Saved · '+doc.group;return true;
  }catch{statusBox.textContent='Not saved. Check browser storage or remove a photo.';return false}
 }
