@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Moments — Scrapbook Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pastel-rose': '#F6D9DF',
+        'pastel-mint': '#DDE8D5',
+        'pastel-sky': '#DCE7F3',
+        'pastel-butter': '#F2DFE0',
+        'light-primary': '#734E83',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8D669D',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#655F3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F2DFE0',
+        'light-on-secondary-container': '#3B282C',
+        'light-tertiary': '#58611C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#717A32',
+        'light-on-tertiary-container': '#FDFFDD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F5F0',
+        'light-on-background': '#201C03',
+        'light-surface': '#F8F5F0',
+        'light-surface-dim': '#EAE4DC',
+        'light-surface-bright': '#F8F5F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4E4E6',
+        'light-surface-container': '#EED9DC',
+        'light-surface-container-high': '#E8CFD3',
+        'light-surface-container-highest': '#E1C5CA',
+        'light-on-surface': '#201C03',
+        'light-surface-variant': '#F2DFE0',
+        'light-on-surface-variant': '#4A3A3E',
+        'light-outline': '#7D747E',
+        'light-outline-variant': '#DFC8CC',
+        'light-inverse-surface': '#353114',
+        'light-inverse-on-surface': '#F8F5F0',
+        'light-inverse-primary': '#E4B7F4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E4B7F4',
+        'dark-on-primary': '#442254',
+        'dark-primary-container': '#AB82BB',
+        'dark-on-primary-container': '#29063A',
+        'dark-secondary': '#CFC79F',
+        'dark-on-secondary': '#353114',
+        'dark-secondary-container': '#4F4A2B',
+        'dark-on-secondary-container': '#C1B992',
+        'dark-tertiary': '#C3CD7B',
+        'dark-on-tertiary': '#2E3400',
+        'dark-tertiary-container': '#8D964B',
+        'dark-on-tertiary-container': '#161A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171400',
+        'dark-on-background': '#ECE3BA',
+        'dark-surface': '#171400',
+        'dark-surface-dim': '#171400',
+        'dark-surface-bright': '#3E3A1C',
+        'dark-surface-container-lowest': '#110E00',
+        'dark-surface-container-low': '#201C03',
+        'dark-surface-container': '#242006',
+        'dark-surface-container-high': '#2E2A0E',
+        'dark-surface-container-highest': '#3A3518',
+        'dark-on-surface': '#ECE3BA',
+        'dark-surface-variant': '#4C444D',
+        'dark-on-surface-variant': '#CEC3CE',
+        'dark-outline': '#988E98',
+        'dark-outline-variant': '#4C444D',
+        'dark-inverse-surface': '#ECE3BA',
+        'dark-inverse-on-surface': '#353114',
+        'dark-inverse-primary': '#755085',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wellfleet"', 'sans-serif'],
+        'headline': ['"Wellfleet"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-lift': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;family=Wellfleet&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Contextual Scrapbook Editor Header (Auto-save, no Save button) -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-low">
+      <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../scrapbook-page/ScrapbookPage.html" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Scrapbook</span>
+          </a>
+
+          <!-- Editable Project Title with Small Pencil Icon -->
+          <div class="flex items-center gap-gutter-sm">
+            <h1 id="project-title" contenteditable="true" class="font-headline text-headline-md text-light-on-surface px-2 py-1 rounded-sm focus:outline-none focus:ring-2 focus:ring-light-primary" data-design-text-token="headline-md">Summer in Kyoto</h1>
+            <button id="edit-title-btn" type="button" aria-label="Edit project title" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+            </button>
+          </div>
+        </div>
+
+        <span id="autosave-status" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Saved automatically</span>
+      </div>
+    </header>
+
+    <!-- Editor Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+      <!-- Simple Left Tool Rail -->
+      <aside aria-label="Scrapbook tools" class="w-full lg:w-64 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex lg:flex-col gap-gutter-md">
+        <p class="hidden lg:block font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Scrapbook tools</p>
+
+        <button id="tool-add-photo" type="button" data-component-id="tool-button" data-component-type="button" data-component-variant="tool" class="flex-1 lg:flex-none flex items-center gap-gutter-sm px-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="w-9 h-9 rounded-full bg-pastel-rose inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">add_photo_alternate</span>
+          </span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Photos</span>
+        </button>
+
+        <button id="tool-add-text" type="button" data-component-id="tool-button" data-component-type="button" data-component-variant="tool" class="flex-1 lg:flex-none flex items-center gap-gutter-sm px-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="w-9 h-9 rounded-full bg-pastel-sky inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">title</span>
+          </span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Text</span>
+        </button>
+
+        <button id="tool-add-sticker" type="button" data-component-id="tool-button" data-component-type="button" data-component-variant="tool" class="flex-1 lg:flex-none flex items-center gap-gutter-sm px-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="w-9 h-9 rounded-full bg-pastel-mint inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">loyalty</span>
+          </span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Stickers</span>
+        </button>
+      </aside>
+
+      <!-- Large Scrapbook Canvas -->
+      <main class="flex-1 p-gutter-xl flex items-center justify-center bg-light-surface">
+        <div id="scrapbook-canvas" class="w-full max-w-4xl min-h-[680px] bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+          <!-- Arranged Photo Card 1 -->
+          <div class="md:col-span-7 bg-light-surface-container-lowest rounded-md p-gutter-md border border-light-outline-variant shadow-sm -rotate-1">
+            <div class="w-20 h-4 bg-pastel-rose rounded-sm mx-auto -mt-5 mb-gutter-sm border border-light-outline-variant"></div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsVxYDmQCvg1Sz0mvSJJXJl-Wc174AGr9TyxQgxkEw2Qm31U2SeLtY67Rg5MSfj659t86CIgk10DlLoMU-lW-DTbuDL4IgIFH0NKMhoYzOjkpWluibf67yIVd8VCVRQmH4otwFm4TiIBhA1uwznuqqrZBA0l-F7sRhXRuT04j6HV7HyrTd9DDlqTz8DadAbbmQkTCt-LagpGUUYMHqcziN1IADA9Rh6aPWEaowRf-PuD6kjk9T1SnjJj3HqQwplWU" alt="Quiet sunlit Kyoto street" class="w-full aspect-[4/3] object-cover rounded-sm">
+            <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm" data-design-text-token="body-md">Early morning walk before the shops opened</p>
+          </div>
+
+          <!-- Arranged Note + Photo Card 2 -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="bg-pastel-butter rounded-md p-gutter-md border border-light-outline-variant shadow-sm rotate-1">
+              <p contenteditable="true" class="font-body text-body-lg text-light-on-surface focus:outline-none" data-design-text-token="body-lg">
+                Warm cedar air, paper lanterns, and iced matcha on the corner bench.
+              </p>
+            </div>
+
+            <div class="bg-light-surface-container-lowest rounded-md p-gutter-sm border border-light-outline-variant shadow-sm rotate-1">
+              <div class="w-16 h-3.5 bg-pastel-mint rounded-sm mx-auto -mt-4 mb-gutter-xs border border-light-outline-variant"></div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnwRz6lipM28qAy2qlWp7ii7eJ8BuSBeh_U61L3o6YM6m4Ri6WtxeJQaT_WAdTGOvT4y1gtkNi22JFgB9Xw27xSrXm0u-o6FvXGkxHaxw3GiYIM-1-1lZsVknbLizlH64fLrKkoi2Z-hTkk5m_QATx7UUQ9b2hWz9mlZzwIDcxOi8mNQmj6EP0T9K_NxSZsCOj-85Navp7FIi_hb6kBSrhdPs1b6OWFu1mwdEH4q95o4Uchp3Q3hlkwGqsE1-Pi-08XpI" alt="Morning coffee stop" class="w-full aspect-[4/3] object-cover rounded-sm">
+            </div>
+
+            <div class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-pastel-sky border border-light-outline-variant shadow-sm self-start">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">wb_sunny</span>
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Sunny Morning</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="5a0d0d5eb752056f===../../images/scrapbook_autumn_walk.jpg">
+    (function () {
+      const titleEl = document.getElementById('project-title');
+      const editBtn = document.getElementById('edit-title-btn');
+      const statusEl = document.getElementById('autosave-status');
+      const canvas = document.getElementById('scrapbook-canvas');
+      let saveTimer;
+
+      function triggerAutoSave() {
+        statusEl.textContent = 'Saving...';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          statusEl.textContent = 'Saved automatically';
+        }, 500);
+      }
+
+      editBtn.addEventListener('click', () => {
+        titleEl.focus();
+      });
+
+      titleEl.addEventListener('input', triggerAutoSave);
+      canvas.addEventListener('input', triggerAutoSave);
+
+      document.getElementById('tool-add-photo').addEventListener('click', () => {
+        const card = document.createElement('div');
+        card.className = 'md:col-span-4 bg-light-surface-container-lowest rounded-md p-gutter-sm border border-light-outline-variant shadow-sm';
+        card.innerHTML = '<img src="https://lh3.googleusercontent.com/aida/ALJJyrC-DJVatSf1ReL5hQF__Ujg9m1X4sWgY8BoiLl1An-ZYKdz_feOKMtCAv-95QW84e7e_lEN-Sil3t0fFBi3JO7isURZHA2c41VH9yWdn9k6g-VKMmAl2NwflAEwgJyWiNQjz2VrnhO2zUEk4VN5Iu0El1c0h47dtz8ZjkzDkCiqSqKHaG4ClrQvCWuOclXxd_3p3NtEugVfseWFLOK0e1aoHR_Gwelk7NnhVpi3GnI4df6csIkI6pqnpv382tzSZ_E" alt="Added scrapbook photo" class="w-full aspect-[4/3] object-cover rounded-sm">';
+        canvas.appendChild(card);
+        triggerAutoSave();
+      });
+
+      document.getElementById('tool-add-text').addEventListener('click', () => {
+        const note = document.createElement('div');
+        note.className = 'md:col-span-4 bg-pastel-rose rounded-md p-gutter-md border border-light-outline-variant shadow-sm';
+        note.innerHTML = '<p contenteditable="true" class="font-body text-body-md text-light-on-surface focus:outline-none">New memory note...</p>';
+        canvas.appendChild(note);
+        triggerAutoSave();
+      });
+
+      document.getElementById('tool-add-sticker').addEventListener('click', () => {
+        const sticker = document.createElement('div');
+        sticker.className = 'md:col-span-4 inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-pastel-mint border border-light-outline-variant shadow-sm self-center justify-self-start';
+        sticker.innerHTML = '<span class="material-symbols-outlined text-title-md text-light-primary">favorite</span><span class="font-label text-label-lg text-light-on-surface">Keepsake</span>';
+        canvas.appendChild(sticker);
+        triggerAutoSave();
+      });
+    })();
+  </script>
+
+
+</body></html>
