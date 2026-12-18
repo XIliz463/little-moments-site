@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Moments — Blank Collage Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pastel-rose': '#F6D9DF',
+        'pastel-mint': '#DDE8D5',
+        'pastel-sky': '#DCE7F3',
+        'pastel-butter': '#F2DFE0',
+        'light-primary': '#734E83',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8D669D',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#655F3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F2DFE0',
+        'light-on-secondary-container': '#3B282C',
+        'light-tertiary': '#58611C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#717A32',
+        'light-on-tertiary-container': '#FDFFDD',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F5F0',
+        'light-on-background': '#201C03',
+        'light-surface': '#F8F5F0',
+        'light-surface-dim': '#EAE4DC',
+        'light-surface-bright': '#F8F5F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4E4E6',
+        'light-surface-container': '#EED9DC',
+        'light-surface-container-high': '#E8CFD3',
+        'light-surface-container-highest': '#E1C5CA',
+        'light-on-surface': '#201C03',
+        'light-surface-variant': '#F2DFE0',
+        'light-on-surface-variant': '#4A3A3E',
+        'light-outline': '#7D747E',
+        'light-outline-variant': '#DFC8CC',
+        'light-inverse-surface': '#353114',
+        'light-inverse-on-surface': '#F8F5F0',
+        'light-inverse-primary': '#E4B7F4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#E4B7F4',
+        'dark-on-primary': '#442254',
+        'dark-primary-container': '#AB82BB',
+        'dark-on-primary-container': '#29063A',
+        'dark-secondary': '#CFC79F',
+        'dark-on-secondary': '#353114',
+        'dark-secondary-container': '#4F4A2B',
+        'dark-on-secondary-container': '#C1B992',
+        'dark-tertiary': '#C3CD7B',
+        'dark-on-tertiary': '#2E3400',
+        'dark-tertiary-container': '#8D964B',
+        'dark-on-tertiary-container': '#161A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#171400',
+        'dark-on-background': '#ECE3BA',
+        'dark-surface': '#171400',
+        'dark-surface-dim': '#171400',
+        'dark-surface-bright': '#3E3A1C',
+        'dark-surface-container-lowest': '#110E00',
+        'dark-surface-container-low': '#201C03',
+        'dark-surface-container': '#242006',
+        'dark-surface-container-high': '#2E2A0E',
+        'dark-surface-container-highest': '#3A3518',
+        'dark-on-surface': '#ECE3BA',
+        'dark-surface-variant': '#4C444D',
+        'dark-on-surface-variant': '#CEC3CE',
+        'dark-outline': '#988E98',
+        'dark-outline-variant': '#4C444D',
+        'dark-inverse-surface': '#ECE3BA',
+        'dark-inverse-on-surface': '#353114',
+        'dark-inverse-primary': '#755085',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wellfleet"', 'sans-serif'],
+        'headline': ['"Wellfleet"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-lift': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;family=Wellfleet&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<meta name="description" content="Create a personal collage from your photos, notes and stickers.">
+<style>
+#save-category-modal,#file,[hidden]{display:none}#save-category-modal{overflow:auto}#save-category-modal>div{margin:auto}
+#saved,dialog button{font-size:14px;color:#734e83;background:#fff;border:1px solid #dfc8cc;padding:10px 15px;min-height:44px;border-radius:30px}
+dialog{margin:auto;padding:24px;border-radius:20px;max-width:min(92vw,480px);color:#4a3a3e;background:#f8f5f0}dialog::backdrop{background:#38202b66}
+#choices{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}#choices button{overflow-wrap:anywhere}
+h1{overflow-wrap:anywhere;max-width:42vw;cursor:text}h1:after{content:' ✎';color:#734e83}
+.piece{position:relative;border-radius:14px;padding:12px;background:#fff;border:1px solid #dfc8cc;box-shadow:0 3px 8px #4a3a3e12}
+.piece img{width:100%;border-radius:8px}.note{background:#fff0c9;padding:28px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.note div{min-height:66px}.note div:empty:before{content:'Write a little note here…';color:#79614a}
+.sticker{font-size:56px;line-height:1.6;text-align:center;background:#f6d9df}
+.piece button{position:absolute;right:-8px;top:-10px;background:white;color:#734e83;border:1px solid #dfc8cc;border-radius:50%;width:32px;height:32px;font:22px sans-serif}
+body>div:first-child>header>div,body>div:first-child>header>div>div{flex-wrap:wrap}
+@media(max-width:1023px){aside{flex-wrap:wrap;justify-content:center;padding:12px!important;gap:8px!important}aside p{display:none}aside button{width:auto!important;flex:1;flex-direction:column;padding:6px!important}main{padding:12px!important}#blank-canvas{min-height:55vh;padding:20px}h1{max-width:58vw;font-size:18px!important}body>div:first-child>header>div{padding:12px;gap:10px}#state{font-size:11px;max-width:30vw}}
+</style></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Neutral Contextual Editor Header (Not labeled Scrapbook or Inspiration) -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-low">
+      <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </a>
+          <h1 contenteditable="plaintext-only" aria-label="Edit collage title" title="Edit title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Untitled Collage</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" id="state" role="status">Blank canvas ready</span>
+          <button id="saved">My collages</button><button id="open-save-modal-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Save</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Editor Workspace: Simple Tool Rail + Large Empty Canvas -->
+    <div class="flex-1 flex flex-col lg:flex-row">
+      <!-- Simple Left Tool Rail -->
+      <aside aria-label="Collage tools" class="w-full lg:w-64 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex lg:flex-col gap-gutter-md">
+        <p class="hidden lg:block font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Add to canvas</p>
+
+        <button id="tool-add-photo" type="button" data-component-id="tool-button" data-component-type="button" data-component-variant="tool" class="flex-1 lg:flex-none flex items-center gap-gutter-sm px-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="w-9 h-9 rounded-full bg-pastel-rose inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">add_photo_alternate</span>
+          </span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Photos</span>
+        </button>
+
+        <button id="tool-add-text" type="button" data-component-id="tool-button" data-component-type="button" data-component-variant="tool" class="flex-1 lg:flex-none flex items-center gap-gutter-sm px-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="w-9 h-9 rounded-full bg-pastel-sky inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">title</span>
+          </span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Text</span>
+        </button>
+
+        <button id="tool-add-sticker" type="button" data-component-id="tool-button" data-component-type="button" data-component-variant="tool" class="flex-1 lg:flex-none flex items-center gap-gutter-sm px-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="w-9 h-9 rounded-full bg-pastel-mint inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">loyalty</span>
+          </span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Stickers</span>
+        </button>
+      </aside>
+
+      <!-- Large Empty Canvas Area -->
+      <main class="flex-1 p-gutter-xl flex items-center justify-center bg-light-surface">
+        <div id="blank-canvas" class="w-full max-w-4xl min-h-[680px] bg-light-surface-container-lowest rounded-lg border border-dashed border-light-outline-variant shadow-sm p-gutter-xl flex flex-col items-center justify-center gap-gutter-md">
+          <div id="empty-prompt" class="flex flex-col items-center text-center gap-gutter-sm max-w-md">
+            <span class="w-12 h-12 rounded-full bg-pastel-butter border border-light-outline-variant inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">add_box</span>
+            </span>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Start with a blank page</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Choose Photos, Text, or Stickers from the toolbar to place your first piece on the canvas.
+            </p>
+          </div>
+          <div id="canvas-items" class="hidden w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-start"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Save Destination Modal -->
+  <div id="save-category-modal" role="dialog" aria-modal="true" aria-labelledby="save-modal-title" class="hidden fixed inset-0 z-50 bg-light-scrim/40 flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest rounded-xl border border-light-outline-variant shadow-lg p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex flex-col gap-gutter-xs">
+        <h2 id="save-modal-title" class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Where would you like to save your collage?</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Choose a collection in this browser. Changes save automatically after the first save. Reopen your work from My collages.</p>
+      </header>
+
+      <div class="flex flex-col gap-gutter-md" role="radiogroup" aria-labelledby="save-modal-title">
+        <label class="save-choice cursor-pointer flex items-start gap-gutter-md p-gutter-md rounded-lg border border-light-primary bg-light-surface-variant transition-colors duration-state-change">
+          <input type="radio" name="save-destination" value="scrapbook" checked class="mt-1 text-light-primary focus:ring-light-primary">
+          <span class="w-10 h-10 rounded-full bg-pastel-rose border border-light-outline-variant inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">auto_stories</span>
+          </span>
+          <span class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Scrapbook</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Save it as a personal collage.</span>
+          </span>
+        </label>
+
+        <label class="save-choice cursor-pointer flex items-start gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <input type="radio" name="save-destination" value="inspiration" class="mt-1 text-light-primary focus:ring-light-primary">
+          <span class="w-10 h-10 rounded-full bg-pastel-mint border border-light-outline-variant inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">eco</span>
+          </span>
+          <span class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Inspiration</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Save it as an idea or inspiration board.</span>
+          </span>
+        </label>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-save-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+        </button>
+
+        <button id="confirm-save-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Save</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <input hidden type="file" multiple accept="image/*" id="file">
+<dialog id="panel"><h2 id="menuTitle"></h2><div id="choices"></div><form method="dialog"><button>Close</button></form></dialog>
+<script>const $=id=>document.getElementById(id), titleBox=document.querySelector('h1'), grid=$('canvas-items'), statusBox=$('state'), modal=$('save-category-modal');
+const prefix='little.collage.v1.';
+let doc={title:'Untitled Collage',items:[]},dirty=false;
+function save(){
+ try{
+  doc.time=Date.now();
+  localStorage.setItem(prefix+doc.id,JSON.stringify(doc));
+  dirty=false;statusBox.textContent='Saved · '+doc.group;return true;
+ }catch{statusBox.textContent='Not saved. Check browser storage or remove a photo.';return false}
+}
+function change(){
+ dirty=true;
+ if(doc.group)save();else statusBox.textContent='Unsaved changes';
+}
+function render(){
+ titleBox.textContent=doc.title;
+ grid.replaceChildren();
+ $('empty-prompt').hidden=!!doc.items.length;
+ grid.style.display=doc.items.length?'grid':'none';
+ doc.items.forEach((item,i)=>{
+  const box=document.createElement('div'),el=document.createElement(item.type==='photo'?'img':'div');
+  box.className='piece '+item.type;
+  if(item.type==='photo'){el.src=item.value;el.alt='Collage photo '+(i+1)}
+  else{
+   el.textContent=item.value;
+   if(item.type==='note'){
+    el.contentEditable='plaintext-only';el.setAttribute('aria-label','Edit note');
+    el.oninput=()=>{item.value=el.innerText;change()};
+   }
+  }
+  const remove=document.createElement('button');remove.textContent='×';remove.setAttribute('aria-label','Remove '+item.type);
+  remove.onclick=()=>{doc.items.splice(i,1);render();change()};
+  box.append(el,remove);grid.append(box);
+ });
+}
+function add(type,value){
+ doc.items.push({type,value});render();change();
+ grid.lastChild.scrollIntoView({block:'nearest'});
+ if(type==='note')grid.lastChild.firstChild.focus();
+}
+titleBox.oninput=()=>{doc.title=titleBox.textContent.trim()||'Untitled Collage';change()};
+titleBox.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();titleBox.blur()}};
+titleBox.onblur=()=>titleBox.textContent=doc.title;
+$('tool-add-text').onclick=()=>add('note','');
+$('tool-add-photo').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const files=Array.from(e.target.files);e.target.value='';
+ for(const file of files){
+  try{
+   const img=await createImageBitmap(file),c=document.createElement('canvas'),k=Math.min(1,900/Math.max(img.width,img.height));
+   c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();
+   add('photo',c.toDataURL('image/webp',0.8));
+  }catch{alert('Could not open this photo. Try a JPG or PNG.')}
+ }
+};
+const panel=$('panel'),choices=$('choices');
+function menu(label){$('menuTitle').textContent=label;choices.replaceChildren();panel.showModal()}
+function option(label,action){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>{panel.close();action()};choices.append(b)
+}
+$('tool-add-sticker').onclick=()=>{
+ menu('Choose a sticker');
+ for(const s of ['🌸','💗','🌿','🌼','🍓','✨','☕','🎀'])option(s,()=>add('sticker',s))
+};
+$('saved').onclick=()=>{
+ menu('Saved in this browser');
+ try{
+ const docs=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>JSON.parse(localStorage.getItem(k))).sort((a,b)=>b.time-a.time);
+ if(!docs.length)choices.textContent='No collages saved yet.';
+ for(const d of docs)option(d.group+' · '+d.title,()=>{
+ if(dirty&&!confirm('Discard unsaved changes?'))return;
+ doc=d;dirty=false;render();statusBox.textContent='Saved · '+doc.group;
+ modal.querySelector('input[value="'+doc.group.toLowerCase()+'"]').checked=true;updateChoiceStyles();
+ });
+ }catch{choices.textContent='Browser storage unavailable.'}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+function updateChoiceStyles(){
+ for(const label of modal.querySelectorAll('label')){
+ const on=label.querySelector('input').checked;
+ for(const c of ['border-light-primary','bg-light-surface-variant'])label.classList.toggle(c,on);
+ for(const c of ['border-light-outline-variant','bg-light-surface-container-lowest'])label.classList.toggle(c,!on)
+ }}
+modal.onchange=updateChoiceStyles;
+$('open-save-modal-btn').onclick=()=>{modal.style.display='flex';$('cancel-save-btn').focus()};
+function closeSave(){modal.style.display='none';$('open-save-modal-btn').focus()}
+$('cancel-save-btn').onclick=closeSave;
+modal.onclick=e=>{if(e.target===modal)closeSave()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.style.display==='flex')closeSave()});
+$('confirm-save-btn').onclick=()=>{
+ doc.id ||= Date.now().toString(36);
+ doc.group=modal.querySelector('input:checked').value==='scrapbook'?'Scrapbook':'Inspiration';
+ save();closeSave()
+};
+render();
+</script></body></html>
