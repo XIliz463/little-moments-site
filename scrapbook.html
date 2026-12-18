@@ -155,12 +155,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Shared App Header -->
     <header class="w-full border-b border-light-outline-variant bg-light-surface-container-low">
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
-        <a href="../cover-page/CoverPage.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
-          <span class="w-8 h-8 rounded-full bg-pastel-rose border border-light-outline-variant inline-flex items-center justify-center">
-            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">auto_stories</span>
-          </span>
-          <span class="font-headline text-title-lg" data-design-text-token="title-lg">Little Moments</span>
-        </a>
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+  <span class="w-8 h-8 rounded-full bg-pastel-rose border border-light-outline-variant inline-flex items-center justify-center">
+    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">auto_stories</span>
+  </span>
+  <span class="font-headline text-title-lg" data-design-text-token="title-lg">Little Moments</span>
+</a>
+
+<nav aria-label="Primary" class="flex items-center gap-gutter-sm">
+  <a href="index.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Cover</a>
+  <a href="scrapbook.html" aria-current="page" class="px-4 py-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-lg" data-design-text-token="label-lg">Scrapbook</a>
+  <a href="../inspiration-page/InspirationPage.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Inspiration</a>
+</nav>
         <nav aria-label="Primary" class="flex items-center gap-gutter-sm">
           <a href="../cover-page/CoverPage.html" class="px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Cover</a>
           <a href="../scrapbook-page/ScrapbookPage.html" aria-current="page" class="px-4 py-2 rounded-full bg-light-surface-variant text-light-on-surface font-label text-label-lg" data-design-text-token="label-lg">Scrapbook</a>
