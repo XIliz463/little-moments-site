@@ -155,7 +155,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 #saved,dialog button{font-size:14px;color:#734e83;background:#fff;border:1px solid #dfc8cc;padding:10px 15px;min-height:44px;border-radius:30px}
 dialog{margin:auto;padding:24px;border-radius:20px;max-width:min(92vw,480px);color:#4a3a3e;background:#f8f5f0}dialog::backdrop{background:#38202b66}
 #choices{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}#choices button{overflow-wrap:anywhere}
-h1{overflow-wrap:anywhere;max-width:42vw;cursor:text}h1:after{content:' ✎';color:#734e83}
+h1{overflow-wrap:anywhere;max-width:42vw;cursor:text}h1[contenteditable]:after{content:' ✎';color:#734e83}
 .piece{position:relative;border-radius:14px;padding:12px;background:#fff;border:1px solid #dfc8cc;box-shadow:0 3px 8px #4a3a3e12}
 .piece img{width:100%;border-radius:8px}.note{background:#fff0c9;padding:28px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
 .note div{min-height:66px}.note div:empty:before{content:'Write a little note here…';color:#79614a}
@@ -170,7 +170,7 @@ body>div:first-child>header>div,body>div:first-child>header>div>div{flex-wrap:wr
     <header class="w-full border-b border-light-outline-variant bg-light-surface-container-low">
       <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
         <div class="flex items-center gap-gutter-md">
-          <a href="index.html" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+          <a href="index.html?v=16" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
             <span>Back</span>
           </a>
