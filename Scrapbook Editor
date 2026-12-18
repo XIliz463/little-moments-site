@@ -152,14 +152,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <!-- Contextual Scrapbook Editor Header (Auto-save, no Save button) -->
-    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-low">
-      <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
-        <div class="flex items-center gap-gutter-md">
-          <a href="../scrapbook-page/ScrapbookPage.html" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-            <span>Back to Scrapbook</span>
-          </a>
+   <!-- Contextual Scrapbook Editor Header (Auto-save, no Save button) -->
+<header class="w-full border-b border-light-outline-variant bg-light-surface-container-low">
+  <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+    <div class="flex items-center gap-gutter-md">
+      <a href="scrapbook.html" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-variant font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Back to Scrapbook</span>
+      </a>
 
           <!-- Editable Project Title with Small Pencil Icon -->
           <div class="flex items-center gap-gutter-sm">
